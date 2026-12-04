@@ -48,6 +48,7 @@ type CustomerService interface {
 	Get(ctx context.Context, identity string, opts ...RequestOption) (*Customer, error)
 	Update(ctx context.Context, identity string, p CustomerUpdateParams, opts ...RequestOption) (*Customer, error)
 	Remove(ctx context.Context, identity string, p CustomerRemoveParams, opts ...RequestOption) (*Customer, error)
+	SubmitDateOfBirth(ctx context.Context, identity string, p CustomerSubmitDateOfBirthParams, opts ...RequestOption) (*Customer, error)
 }
 
 // CustomerCreateParams parameters
@@ -665,6 +666,138 @@ func (s *CustomerServiceImpl) Remove(ctx context.Context, identity string, p Cus
 	body = &buf
 
 	req, err := http.NewRequest("DELETE", uri.String(), body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	req.Header.Set("Authorization", "Bearer "+s.config.Token())
+	req.Header.Set("GoCardless-Version", "2015-07-06")
+	req.Header.Set("GoCardless-Client-Library", "gocardless-pro-go")
+	req.Header.Set("GoCardless-Client-Version", ClientLibVersion)
+	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Idempotency-Key", o.idempotencyKey)
+
+	for key, value := range o.headers {
+		req.Header.Set(key, value)
+	}
+
+	client := s.config.Client()
+	if client == nil {
+		client = defaultClient
+	}
+
+	var result struct {
+		Err      *APIError `json:"error"`
+		Customer *Customer `json:"customers"`
+	}
+
+	err = try(o.retries, func() error {
+		res, err := client.Do(req)
+		if err != nil {
+			return err
+		}
+		defer res.Body.Close()
+
+		err = responseErr(res)
+		if err != nil {
+			return err
+		}
+
+		err = json.NewDecoder(res.Body).Decode(&result)
+		if err != nil {
+			return err
+		}
+
+		if result.Err != nil {
+			return result.Err
+		}
+
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	if result.Customer == nil {
+		return nil, errors.New("missing result")
+	}
+
+	return result.Customer, nil
+}
+
+// CustomerSubmitDateOfBirthParams parameters
+type CustomerSubmitDateOfBirthParams struct {
+	DateOfBirth string `url:"date_of_birth,omitempty" json:"date_of_birth,omitempty"`
+}
+
+// SubmitDateOfBirth
+// Submits the date of birth of a customer, in response to a
+// `request_for_information_required`
+// event. Only available to organisations enabled for this by GoCardless, and
+// only with an API key.
+// Returns the customer. Submitting again when a date of birth is already held
+// for the
+// customer also returns 200 and changes nothing, so the event can be handled
+// idempotently.
+//
+// This fails with:
+//
+// -
+// `date_of_birth_not_requested` if no date of birth has been requested for the
+// customer, or
+// the organisation is not enabled.
+// -
+// `date_of_birth_request_closed` if the request has finished (answered, expired
+// or cancelled).
+// -
+// `validation_failed` if the date is in the future or before 1900-01-01.
+// -
+// an `invalid_api_usage` error (422) on `date_of_birth` if the date is not a
+// valid ISO 8601
+// calendar date (YYYY-MM-DD).
+// -
+// an `invalid_api_usage` error (400, invalid document structure) if the request
+// contains any
+// field other than `date_of_birth`.
+func (s *CustomerServiceImpl) SubmitDateOfBirth(ctx context.Context, identity string, p CustomerSubmitDateOfBirthParams, opts ...RequestOption) (*Customer, error) {
+
+	identity, err := escapeURLParam("identity", identity)
+	if err != nil {
+		return nil, err
+	}
+
+	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customers/%v/date_of_birth",
+		identity))
+	if err != nil {
+		return nil, err
+	}
+
+	o := &requestOptions{
+		retries: 3,
+	}
+	for _, opt := range opts {
+		err := opt(o)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if o.idempotencyKey == "" {
+		o.idempotencyKey = NewIdempotencyKey()
+	}
+
+	var body io.Reader
+
+	var buf bytes.Buffer
+	err = json.NewEncoder(&buf).Encode(map[string]interface{}{
+		"data": p,
+	})
+	if err != nil {
+		return nil, err
+	}
+	body = &buf
+
+	req, err := http.NewRequest("POST", uri.String(), body)
 	if err != nil {
 		return nil, err
 	}
