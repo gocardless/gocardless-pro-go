@@ -142,3 +142,31 @@ func TestCustomerRemove(t *testing.T) {
 
 	}
 }
+
+func TestCustomerSubmitDateOfBirth(t *testing.T) {
+	fixtureFile := "testdata/customers.json"
+	server := runServer(t, fixtureFile, "submit_date_of_birth")
+	defer server.Close()
+
+	ctx := context.TODO()
+	client, err := getClient(t, server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	p := CustomerSubmitDateOfBirthParams{}
+
+	o, err :=
+		client.Customers.SubmitDateOfBirth(
+			ctx, "ID123", p)
+
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if o == nil {
+
+		t.Fatalf("Expected Customer, got nil")
+
+	}
+}
