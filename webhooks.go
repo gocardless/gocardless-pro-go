@@ -112,6 +112,10 @@ func (h *WebhookHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // the events and webhook ID. This is useful when you need direct access to
 // the parsed webhook data outside of an HTTP handler context.
 func ParseWebhook(body []byte, secret string, signatureHeader string) (*WebhookParseResult, error) {
+	if secret == "" {
+		return nil, errors.New("missing secret")
+	}
+
 	sig, err := hex.DecodeString(signatureHeader)
 	if err != nil || len(sig) == 0 {
 		return nil, errors.New("invalid signature")

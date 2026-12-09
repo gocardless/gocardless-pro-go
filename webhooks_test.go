@@ -1,6 +1,9 @@
 package gocardless
 
 import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -30,6 +33,29 @@ func TestWebhookFailsWithInvalidSignature(t *testing.T) {
 	wh.ServeHTTP(w, r)
 	if w.Code != 498 {
 		t.Fatalf("Expected %d, got %d", 498, w.Code)
+	}
+}
+
+func TestParseWebhookFailsWithMissingOrNonASCIISignature(t *testing.T) {
+	body := []byte(`{"events":[]}`)
+
+	for _, sig := range []string{"", "caf\u00e9"} {
+		if _, err := ParseWebhook(body, "testing", sig); err == nil {
+			t.Fatalf("Expected an error for signature %q, got nil", sig)
+		}
+	}
+}
+
+func TestParseWebhookFailsWithEmptySecret(t *testing.T) {
+	body := []byte(`{"events":[]}`)
+
+	// A signature anyone can forge, as it is computed with an empty key.
+	mac := hmac.New(sha256.New, []byte(""))
+	mac.Write(body)
+	forged := hex.EncodeToString(mac.Sum(nil))
+
+	if _, err := ParseWebhook(body, "", forged); err == nil {
+		t.Fatal("Expected an error for an empty secret, got nil")
 	}
 }
 
