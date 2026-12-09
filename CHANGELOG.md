@@ -1,6 +1,22 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 6.26.1 (2026-12-09)
+
+### Fixes
+
+#### Fix the webhook examples in the README
+
+The `ParseWebhook` example passed the signature header and secret in the wrong order, and read
+`result.WebhookId` instead of `result.WebhookID`. The `NewWebhookHandler` example did not compile;
+it is now a complete, working snippet.
+
+#### Reject an empty webhook secret when verifying webhook signatures
+
+Previously, verifying a webhook with an empty secret (for example because the environment
+variable holding it was set but empty) computed the HMAC with an empty key, which anyone
+can do, so a forged webhook would be accepted. An empty secret is now rejected with an error.
+
 ## 6.26.0 (2026-12-04)
 
 ### Features
