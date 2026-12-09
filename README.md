@@ -213,16 +213,18 @@ GoCardless supports webhooks, allowing you to receive real-time notifications wh
 The client allows you to validate that a webhook you receive is genuinely from GoCardless, and to parse it into Event objects(defined in event_service.go) which are easy to work with:
 
 ```go
-    http.HandleFunc("/webhookEndpoint", func(w http.ResponseWriter, r *http.Request) {
-        wh, err := NewWebhookHandler("secret", EventHandlerFunc(func(event gocardless.Event) error {
-		    parseEvent(event)
-        }))
-        wh.ServeHTTP(w,r)
-    })
+    webhookEndpointSecret := os.Getenv("GOCARDLESS_WEBHOOK_ENDPOINT_SECRET")
 
-    func parseEvents(event Event) {
-        // work through list of events
+    wh, err := gocardless.NewWebhookHandler(webhookEndpointSecret, gocardless.EventHandlerFunc(func(event gocardless.Event) error {
+        // handle each event in the webhook
+        fmt.Println(event.Id)
+        return nil
+    }))
+    if err != nil {
+        log.Fatal(err)
     }
+
+    http.Handle("/webhookEndpoint", wh)
 ```
 
 #### Accessing the webhook ID
@@ -230,12 +232,12 @@ The client allows you to validate that a webhook you receive is genuinely from G
 If you need to access the webhook ID for debugging purposes, you can use `ParseWebhook` to get both the events and webhook metadata:
 
 ```go
-    result, err := gocardless.ParseWebhook(requestBody, signatureHeader, webhookEndpointSecret)
+    result, err := gocardless.ParseWebhook(requestBody, webhookEndpointSecret, signatureHeader)
     if err != nil {
         // Handle invalid signature error
     }
     events := result.Events
-    webhookId := result.WebhookId  // e.g. "WB123" - useful for debugging
+    webhookId := result.WebhookID  // e.g. "WB123" - useful for debugging
 ```
 
 Note: The webhook ID is intended for debugging and logging purposes only. It should not be used for deduplication - instead, use the event IDs to deduplicate, as each event has a unique ID that remains consistent if the same event is sent multiple times.
