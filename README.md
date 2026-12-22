@@ -259,7 +259,7 @@ When the library returns an `error` defined by us rather than the stdlib, it can
 
 ## Compatibility
 
-This library requires go 1.20 and above.
+We support all current go versions. See go.mod for the minimum version supported.
 
 ## Upgrading from older versions
 
