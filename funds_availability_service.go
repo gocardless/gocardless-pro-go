@@ -42,7 +42,7 @@ func (s *FundsAvailabilityServiceImpl) Check(ctx context.Context, identity strin
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/funds_availability/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/funds_availability/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

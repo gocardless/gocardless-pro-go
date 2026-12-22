@@ -79,7 +79,7 @@ type PayoutItemListResult struct {
 // Requests for older payouts will return an HTTP status 410 Gone.
 func (s *PayoutItemServiceImpl) List(ctx context.Context, p PayoutItemListParams, opts ...RequestOption) (*PayoutItemListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payout_items"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payout_items", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -186,7 +186,7 @@ func (c *PayoutItemListPagingIterator) Value(ctx context.Context) (*PayoutItemLi
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payout_items"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payout_items", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

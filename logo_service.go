@@ -45,7 +45,7 @@ type LogoCreateForCreditorParams struct {
 // (https://docs.gocardless.com/docs/gc-embed/setting-up-branding#tips-for-uploading-your-logo).
 func (s *LogoServiceImpl) CreateForCreditor(ctx context.Context, p LogoCreateForCreditorParams, opts ...RequestOption) (*Logo, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/branding/logos"))
+	uri, err := url.Parse(fmt.Sprintf("%s/branding/logos", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

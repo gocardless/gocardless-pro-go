@@ -55,7 +55,7 @@ type BlockCreateParams struct {
 // Creates a new Block of a given type. By default it will be active.
 func (s *BlockServiceImpl) Create(ctx context.Context, p BlockCreateParams, opts ...RequestOption) (*Block, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/blocks"))
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -154,7 +154,7 @@ func (s *BlockServiceImpl) Get(ctx context.Context, identity string, opts ...Req
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/blocks/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -269,7 +269,7 @@ type BlockListResult struct {
 // list of your blocks.
 func (s *BlockServiceImpl) List(ctx context.Context, p BlockListParams, opts ...RequestOption) (*BlockListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/blocks"))
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -376,7 +376,7 @@ func (c *BlockListPagingIterator) Value(ctx context.Context) (*BlockListResult, 
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/blocks"))
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -481,7 +481,7 @@ func (s *BlockServiceImpl) Disable(ctx context.Context, identity string, opts ..
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/blocks/%v/actions/disable",
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks/%v/actions/disable", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -572,7 +572,7 @@ func (s *BlockServiceImpl) Enable(ctx context.Context, identity string, opts ...
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/blocks/%v/actions/enable",
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks/%v/actions/enable", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -686,7 +686,7 @@ type BlockBlockByRefResult struct {
 func (s *BlockServiceImpl) BlockByRef(ctx context.Context, p BlockBlockByRefParams, opts ...RequestOption) (
 	*BlockBlockByRefResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/blocks/block_by_ref"))
+	uri, err := url.Parse(fmt.Sprintf("%s/blocks/block_by_ref", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

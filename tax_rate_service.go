@@ -63,7 +63,7 @@ type TaxRateListResult struct {
 // list of all tax rates.
 func (s *TaxRateServiceImpl) List(ctx context.Context, p TaxRateListParams, opts ...RequestOption) (*TaxRateListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/tax_rates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/tax_rates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -170,7 +170,7 @@ func (c *TaxRateListPagingIterator) Value(ctx context.Context) (*TaxRateListResu
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/tax_rates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/tax_rates", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -275,7 +275,7 @@ func (s *TaxRateServiceImpl) Get(ctx context.Context, identity string, opts ...R
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/tax_rates/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/tax_rates/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

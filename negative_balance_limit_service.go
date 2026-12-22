@@ -67,7 +67,7 @@ type NegativeBalanceLimitListResult struct {
 // list of negative balance limits.
 func (s *NegativeBalanceLimitServiceImpl) List(ctx context.Context, p NegativeBalanceLimitListParams, opts ...RequestOption) (*NegativeBalanceLimitListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/negative_balance_limits"))
+	uri, err := url.Parse(fmt.Sprintf("%s/negative_balance_limits", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -174,7 +174,7 @@ func (c *NegativeBalanceLimitListPagingIterator) Value(ctx context.Context) (*Ne
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/negative_balance_limits"))
+	uri, err := url.Parse(fmt.Sprintf("%s/negative_balance_limits", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

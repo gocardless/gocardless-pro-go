@@ -91,7 +91,7 @@ type SubscriptionCreateParams struct {
 // Creates a new subscription object
 func (s *SubscriptionServiceImpl) Create(ctx context.Context, p SubscriptionCreateParams, opts ...RequestOption) (*Subscription, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/subscriptions"))
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -221,7 +221,7 @@ type SubscriptionListResult struct {
 // customers who have been removed, they will not be shown in the response.
 func (s *SubscriptionServiceImpl) List(ctx context.Context, p SubscriptionListParams, opts ...RequestOption) (*SubscriptionListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/subscriptions"))
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -328,7 +328,7 @@ func (c *SubscriptionListPagingIterator) Value(ctx context.Context) (*Subscripti
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/subscriptions"))
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -433,7 +433,7 @@ func (s *SubscriptionServiceImpl) Get(ctx context.Context, identity string, opts
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/subscriptions/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -553,7 +553,7 @@ func (s *SubscriptionServiceImpl) Update(ctx context.Context, identity string, p
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/subscriptions/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -701,7 +701,7 @@ func (s *SubscriptionServiceImpl) Pause(ctx context.Context, identity string, p 
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/subscriptions/%v/actions/pause",
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions/%v/actions/pause", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -822,7 +822,7 @@ func (s *SubscriptionServiceImpl) Resume(ctx context.Context, identity string, p
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/subscriptions/%v/actions/resume",
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions/%v/actions/resume", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -932,7 +932,7 @@ func (s *SubscriptionServiceImpl) Cancel(ctx context.Context, identity string, p
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/subscriptions/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/subscriptions/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

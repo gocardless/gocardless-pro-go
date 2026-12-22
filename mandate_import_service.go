@@ -57,7 +57,7 @@ type MandateImportCreateParams struct {
 // it.
 func (s *MandateImportServiceImpl) Create(ctx context.Context, p MandateImportCreateParams, opts ...RequestOption) (*MandateImport, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandate_imports"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_imports", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -160,7 +160,7 @@ func (s *MandateImportServiceImpl) Get(ctx context.Context, identity string, p M
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandate_imports/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_imports/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -261,7 +261,7 @@ func (s *MandateImportServiceImpl) Submit(ctx context.Context, identity string, 
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandate_imports/%v/actions/submit",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_imports/%v/actions/submit", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -371,7 +371,7 @@ func (s *MandateImportServiceImpl) Cancel(ctx context.Context, identity string, 
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandate_imports/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_imports/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

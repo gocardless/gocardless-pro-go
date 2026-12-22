@@ -58,7 +58,7 @@ func (s *CustomerNotificationServiceImpl) Handle(ctx context.Context, identity s
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customer_notifications/%v/actions/handle",
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_notifications/%v/actions/handle", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

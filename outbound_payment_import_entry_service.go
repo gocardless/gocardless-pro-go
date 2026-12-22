@@ -83,7 +83,7 @@ type OutboundPaymentImportEntryListResult struct {
 // list of the entries for a given outbound payment import.
 func (s *OutboundPaymentImportEntryServiceImpl) List(ctx context.Context, p OutboundPaymentImportEntryListParams, opts ...RequestOption) (*OutboundPaymentImportEntryListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payment_import_entries"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payment_import_entries", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -190,7 +190,7 @@ func (c *OutboundPaymentImportEntryListPagingIterator) Value(ctx context.Context
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payment_import_entries"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payment_import_entries", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

@@ -88,7 +88,7 @@ type CustomerBankAccountCreateParams struct {
 // (https://docs.gocardless.com/docs/api-reference/local-bank-details).
 func (s *CustomerBankAccountServiceImpl) Create(ctx context.Context, p CustomerBankAccountCreateParams, opts ...RequestOption) (*CustomerBankAccount, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/customer_bank_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_bank_accounts", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -216,7 +216,7 @@ type CustomerBankAccountListResult struct {
 // list of your bank accounts.
 func (s *CustomerBankAccountServiceImpl) List(ctx context.Context, p CustomerBankAccountListParams, opts ...RequestOption) (*CustomerBankAccountListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/customer_bank_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_bank_accounts", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -323,7 +323,7 @@ func (c *CustomerBankAccountListPagingIterator) Value(ctx context.Context) (*Cus
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/customer_bank_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_bank_accounts", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -428,7 +428,7 @@ func (s *CustomerBankAccountServiceImpl) Get(ctx context.Context, identity strin
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customer_bank_accounts/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_bank_accounts/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -520,7 +520,7 @@ func (s *CustomerBankAccountServiceImpl) Update(ctx context.Context, identity st
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customer_bank_accounts/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_bank_accounts/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -626,7 +626,7 @@ func (s *CustomerBankAccountServiceImpl) Disable(ctx context.Context, identity s
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customer_bank_accounts/%v/actions/disable",
+	uri, err := url.Parse(fmt.Sprintf("%s/customer_bank_accounts/%v/actions/disable", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

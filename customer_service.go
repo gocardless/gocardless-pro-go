@@ -75,7 +75,7 @@ type CustomerCreateParams struct {
 // Creates a new customer object.
 func (s *CustomerServiceImpl) Create(ctx context.Context, p CustomerCreateParams, opts ...RequestOption) (*Customer, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/customers"))
+	uri, err := url.Parse(fmt.Sprintf("%s/customers", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -205,7 +205,7 @@ type CustomerListResult struct {
 // list of your customers.
 func (s *CustomerServiceImpl) List(ctx context.Context, p CustomerListParams, opts ...RequestOption) (*CustomerListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/customers"))
+	uri, err := url.Parse(fmt.Sprintf("%s/customers", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -312,7 +312,7 @@ func (c *CustomerListPagingIterator) Value(ctx context.Context) (*CustomerListRe
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/customers"))
+	uri, err := url.Parse(fmt.Sprintf("%s/customers", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -417,7 +417,7 @@ func (s *CustomerServiceImpl) Get(ctx context.Context, identity string, opts ...
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customers/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/customers/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -524,7 +524,7 @@ func (s *CustomerServiceImpl) Update(ctx context.Context, identity string, p Cus
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customers/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/customers/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -635,7 +635,7 @@ func (s *CustomerServiceImpl) Remove(ctx context.Context, identity string, p Cus
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customers/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/customers/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -767,7 +767,7 @@ func (s *CustomerServiceImpl) SubmitDateOfBirth(ctx context.Context, identity st
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/customers/%v/date_of_birth",
+	uri, err := url.Parse(fmt.Sprintf("%s/customers/%v/date_of_birth", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

@@ -92,7 +92,7 @@ type PaymentCreateParams struct {
 // `pending_customer_approval`, `pending_submission`, `submitted`, and `active`.
 func (s *PaymentServiceImpl) Create(ctx context.Context, p PaymentCreateParams, opts ...RequestOption) (*Payment, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payments"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payments", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -236,7 +236,7 @@ type PaymentListResult struct {
 // list of your payments.
 func (s *PaymentServiceImpl) List(ctx context.Context, p PaymentListParams, opts ...RequestOption) (*PaymentListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payments"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payments", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -343,7 +343,7 @@ func (c *PaymentListPagingIterator) Value(ctx context.Context) (*PaymentListResu
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payments"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payments", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -448,7 +448,7 @@ func (s *PaymentServiceImpl) Get(ctx context.Context, identity string, opts ...R
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payments/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payments/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -540,7 +540,7 @@ func (s *PaymentServiceImpl) Update(ctx context.Context, identity string, p Paym
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payments/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payments/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -650,7 +650,7 @@ func (s *PaymentServiceImpl) Cancel(ctx context.Context, identity string, p Paym
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payments/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/payments/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -765,7 +765,7 @@ func (s *PaymentServiceImpl) Retry(ctx context.Context, identity string, p Payme
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payments/%v/actions/retry",
+	uri, err := url.Parse(fmt.Sprintf("%s/payments/%v/actions/retry", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

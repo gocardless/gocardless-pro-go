@@ -407,7 +407,7 @@ type BillingRequestWithActionCreateWithActionsParams struct {
 // actions.
 func (s *BillingRequestWithActionServiceImpl) CreateWithActions(ctx context.Context, p BillingRequestWithActionCreateWithActionsParams, opts ...RequestOption) (*BillingRequestWithAction, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_requests/create_with_actions"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/create_with_actions", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

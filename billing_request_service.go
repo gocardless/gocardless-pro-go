@@ -383,7 +383,7 @@ type BillingRequestCreateParams struct {
 // instalment_schedule_request are only supported for ACH and PAD schemes.
 func (s *BillingRequestServiceImpl) Create(ctx context.Context, p BillingRequestCreateParams, opts ...RequestOption) (*BillingRequest, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_requests"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -520,7 +520,7 @@ func (s *BillingRequestServiceImpl) CollectCustomerDetails(ctx context.Context, 
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/collect_customer_details",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/collect_customer_details", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -682,7 +682,7 @@ func (s *BillingRequestServiceImpl) CollectBankAccount(ctx context.Context, iden
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/collect_bank_account",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/collect_bank_account", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -790,7 +790,7 @@ func (s *BillingRequestServiceImpl) ConfirmPayerDetails(ctx context.Context, ide
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/confirm_payer_details",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/confirm_payer_details", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -896,7 +896,7 @@ func (s *BillingRequestServiceImpl) Fulfil(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/fulfil",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/fulfil", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -1002,7 +1002,7 @@ func (s *BillingRequestServiceImpl) Cancel(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -1123,7 +1123,7 @@ type BillingRequestListResult struct {
 // list of your billing requests.
 func (s *BillingRequestServiceImpl) List(ctx context.Context, p BillingRequestListParams, opts ...RequestOption) (*BillingRequestListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_requests"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -1230,7 +1230,7 @@ func (c *BillingRequestListPagingIterator) Value(ctx context.Context) (*BillingR
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_requests"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -1335,7 +1335,7 @@ func (s *BillingRequestServiceImpl) Get(ctx context.Context, identity string, op
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -1431,7 +1431,7 @@ func (s *BillingRequestServiceImpl) Notify(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/notify",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/notify", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -1536,7 +1536,7 @@ func (s *BillingRequestServiceImpl) Fallback(ctx context.Context, identity strin
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/fallback",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/fallback", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -1648,7 +1648,7 @@ func (s *BillingRequestServiceImpl) ChooseCurrency(ctx context.Context, identity
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/choose_currency",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/choose_currency", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -1754,7 +1754,7 @@ func (s *BillingRequestServiceImpl) SelectInstitution(ctx context.Context, ident
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/actions/select_institution",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/actions/select_institution", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

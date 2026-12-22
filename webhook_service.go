@@ -80,7 +80,7 @@ type WebhookListResult struct {
 // list of your webhooks.
 func (s *WebhookServiceImpl) List(ctx context.Context, p WebhookListParams, opts ...RequestOption) (*WebhookListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/webhooks"))
+	uri, err := url.Parse(fmt.Sprintf("%s/webhooks", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -187,7 +187,7 @@ func (c *WebhookListPagingIterator) Value(ctx context.Context) (*WebhookListResu
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/webhooks"))
+	uri, err := url.Parse(fmt.Sprintf("%s/webhooks", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -292,7 +292,7 @@ func (s *WebhookServiceImpl) Get(ctx context.Context, identity string, opts ...R
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/webhooks/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/webhooks/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -378,7 +378,7 @@ func (s *WebhookServiceImpl) Retry(ctx context.Context, identity string, opts ..
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/webhooks/%v/actions/retry",
+	uri, err := url.Parse(fmt.Sprintf("%s/webhooks/%v/actions/retry", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

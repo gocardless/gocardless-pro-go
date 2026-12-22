@@ -61,7 +61,7 @@ type CurrencyExchangeRateListResult struct {
 // list of all exchange rates.
 func (s *CurrencyExchangeRateServiceImpl) List(ctx context.Context, p CurrencyExchangeRateListParams, opts ...RequestOption) (*CurrencyExchangeRateListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/currency_exchange_rates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/currency_exchange_rates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -168,7 +168,7 @@ func (c *CurrencyExchangeRateListPagingIterator) Value(ctx context.Context) (*Cu
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/currency_exchange_rates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/currency_exchange_rates", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

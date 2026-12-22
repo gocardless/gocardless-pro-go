@@ -54,7 +54,7 @@ func (s *PaymentAccountTransactionServiceImpl) Get(ctx context.Context, identity
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payment_account_transactions/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payment_account_transactions/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -165,7 +165,7 @@ func (s *PaymentAccountTransactionServiceImpl) List(ctx context.Context, identit
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payment_accounts/%v/transactions",
+	uri, err := url.Parse(fmt.Sprintf("%s/payment_accounts/%v/transactions", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -278,7 +278,7 @@ func (c *PaymentAccountTransactionListPagingIterator) Value(ctx context.Context)
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payment_accounts/%v/transactions",
+	uri, err := url.Parse(fmt.Sprintf("%s/payment_accounts/%v/transactions", s.config.Endpoint(),
 		identity))
 
 	if err != nil {

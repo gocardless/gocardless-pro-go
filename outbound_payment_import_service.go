@@ -76,7 +76,7 @@ type OutboundPaymentImportCreateParams struct {
 // Create
 func (s *OutboundPaymentImportServiceImpl) Create(ctx context.Context, p OutboundPaymentImportCreateParams, opts ...RequestOption) (*OutboundPaymentImport, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payment_imports"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payment_imports", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -179,7 +179,7 @@ func (s *OutboundPaymentImportServiceImpl) Get(ctx context.Context, identity str
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/outbound_payment_imports/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payment_imports/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -293,7 +293,7 @@ type OutboundPaymentImportListResult struct {
 // list of your outbound payment imports.
 func (s *OutboundPaymentImportServiceImpl) List(ctx context.Context, p OutboundPaymentImportListParams, opts ...RequestOption) (*OutboundPaymentImportListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payment_imports"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payment_imports", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -400,7 +400,7 @@ func (c *OutboundPaymentImportListPagingIterator) Value(ctx context.Context) (*O
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payment_imports"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payment_imports", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

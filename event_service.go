@@ -166,7 +166,7 @@ type EventListResult struct {
 // live environments.
 func (s *EventServiceImpl) List(ctx context.Context, p EventListParams, opts ...RequestOption) (*EventListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/events"))
+	uri, err := url.Parse(fmt.Sprintf("%s/events", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -273,7 +273,7 @@ func (c *EventListPagingIterator) Value(ctx context.Context) (*EventListResult, 
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/events"))
+	uri, err := url.Parse(fmt.Sprintf("%s/events", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -378,7 +378,7 @@ func (s *EventServiceImpl) Get(ctx context.Context, identity string, opts ...Req
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/events/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/events/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
