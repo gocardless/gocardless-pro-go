@@ -18,7 +18,7 @@ go mod tidy
 Then, reference gocardless-pro-go in a Go program with `import`:
 ``` go
 import (
-    gocardless "github.com/gocardless/gocardless-pro-go/v6"
+    gocardless "github.com/gocardless/gocardless-pro-go/v7"
 )
 ```
 
@@ -29,7 +29,7 @@ toolchain will resolve and fetch the gocardless-pro-go module automatically.
 Alternatively, you can also explicitly `go get` the package into a project:
 
 ```
-go get -u github.com/gocardless/gocardless-pro-go@v6.27.0
+go get -u github.com/gocardless/gocardless-pro-go@v7.0.0
 ```
 
 ## Initializing the client

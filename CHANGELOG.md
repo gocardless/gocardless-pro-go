@@ -1,6 +1,12 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 7.0.0 (2026-12-22)
+
+### Breaking Changes
+
+- Bring minimum node version up to 1.26
+
 ## 6.27.0 (2026-12-16)
 
 ### Features
