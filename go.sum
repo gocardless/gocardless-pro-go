@@ -1,3 +1,5 @@
+github.com/gocardless/gocardless-pro-go/v6 v6.27.0 h1:/2ZJy+g4AzuavwcC4ZGX0q2L3zaSYhDF13t0ednpvsw=
+github.com/gocardless/gocardless-pro-go/v6 v6.27.0/go.mod h1:in9xY52v8n2FvGY5RwZZtZAj+xyoDiJ20JwUEB3HE/4=
 github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
 github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
 github.com/google/go-querystring v1.2.0 h1:yhqkPbu2/OH+V9BfpCVPZkNmUXhb2gBxJArfhIxNtP0=

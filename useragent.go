@@ -7,7 +7,7 @@ import (
 
 const (
 	// client library version
-	ClientLibVersion = "6.27.0"
+	ClientLibVersion = "7.0.0"
 )
 
 var userAgent string
