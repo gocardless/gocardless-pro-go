@@ -93,7 +93,7 @@ type InstalmentScheduleCreateWithDatesParams struct {
 // failures.
 func (s *InstalmentScheduleServiceImpl) CreateWithDates(ctx context.Context, p InstalmentScheduleCreateWithDatesParams, opts ...RequestOption) (*InstalmentSchedule, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/instalment_schedules/create_with_dates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules/create_with_dates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -227,7 +227,7 @@ type InstalmentScheduleCreateWithScheduleParams struct {
 // failures.
 func (s *InstalmentScheduleServiceImpl) CreateWithSchedule(ctx context.Context, p InstalmentScheduleCreateWithScheduleParams, opts ...RequestOption) (*InstalmentSchedule, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/instalment_schedules/create_with_schedule"))
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules/create_with_schedule", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -356,7 +356,7 @@ type InstalmentScheduleListResult struct {
 // list of your instalment schedules.
 func (s *InstalmentScheduleServiceImpl) List(ctx context.Context, p InstalmentScheduleListParams, opts ...RequestOption) (*InstalmentScheduleListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/instalment_schedules"))
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -463,7 +463,7 @@ func (c *InstalmentScheduleListPagingIterator) Value(ctx context.Context) (*Inst
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/instalment_schedules"))
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -568,7 +568,7 @@ func (s *InstalmentScheduleServiceImpl) Get(ctx context.Context, identity string
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/instalment_schedules/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -659,7 +659,7 @@ func (s *InstalmentScheduleServiceImpl) Update(ctx context.Context, identity str
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/instalment_schedules/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -767,7 +767,7 @@ func (s *InstalmentScheduleServiceImpl) Cancel(ctx context.Context, identity str
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/instalment_schedules/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/instalment_schedules/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

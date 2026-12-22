@@ -96,7 +96,7 @@ type BankDetailsLookupCreateParams struct {
 // in touch.
 func (s *BankDetailsLookupServiceImpl) Create(ctx context.Context, p BankDetailsLookupCreateParams, opts ...RequestOption) (*BankDetailsLookup, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/bank_details_lookups"))
+	uri, err := url.Parse(fmt.Sprintf("%s/bank_details_lookups", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

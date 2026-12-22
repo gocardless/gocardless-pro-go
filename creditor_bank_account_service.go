@@ -70,7 +70,7 @@ type CreditorBankAccountCreateParams struct {
 // Creates a new creditor bank account object.
 func (s *CreditorBankAccountServiceImpl) Create(ctx context.Context, p CreditorBankAccountCreateParams, opts ...RequestOption) (*CreditorBankAccount, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/creditor_bank_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/creditor_bank_accounts", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -198,7 +198,7 @@ type CreditorBankAccountListResult struct {
 // list of your creditor bank accounts.
 func (s *CreditorBankAccountServiceImpl) List(ctx context.Context, p CreditorBankAccountListParams, opts ...RequestOption) (*CreditorBankAccountListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/creditor_bank_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/creditor_bank_accounts", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -305,7 +305,7 @@ func (c *CreditorBankAccountListPagingIterator) Value(ctx context.Context) (*Cre
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/creditor_bank_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/creditor_bank_accounts", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -410,7 +410,7 @@ func (s *CreditorBankAccountServiceImpl) Get(ctx context.Context, identity strin
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/creditor_bank_accounts/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/creditor_bank_accounts/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -503,7 +503,7 @@ func (s *CreditorBankAccountServiceImpl) Disable(ctx context.Context, identity s
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/creditor_bank_accounts/%v/actions/disable",
+	uri, err := url.Parse(fmt.Sprintf("%s/creditor_bank_accounts/%v/actions/disable", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

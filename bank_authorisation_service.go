@@ -54,7 +54,7 @@ type BankAuthorisationCreateParams struct {
 // Create a Bank Authorisation.
 func (s *BankAuthorisationServiceImpl) Create(ctx context.Context, p BankAuthorisationCreateParams, opts ...RequestOption) (*BankAuthorisation, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/bank_authorisations"))
+	uri, err := url.Parse(fmt.Sprintf("%s/bank_authorisations", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -153,7 +153,7 @@ func (s *BankAuthorisationServiceImpl) Get(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/bank_authorisations/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/bank_authorisations/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

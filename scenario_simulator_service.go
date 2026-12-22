@@ -43,7 +43,7 @@ func (s *ScenarioSimulatorServiceImpl) Run(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/scenario_simulators/%v/actions/run",
+	uri, err := url.Parse(fmt.Sprintf("%s/scenario_simulators/%v/actions/run", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

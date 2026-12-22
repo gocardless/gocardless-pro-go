@@ -43,7 +43,7 @@ func (s *ExportServiceImpl) Get(ctx context.Context, identity string, opts ...Re
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/exports/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/exports/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -146,7 +146,7 @@ type ExportListResult struct {
 // Returns a list of exports which are available for download.
 func (s *ExportServiceImpl) List(ctx context.Context, p ExportListParams, opts ...RequestOption) (*ExportListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/exports"))
+	uri, err := url.Parse(fmt.Sprintf("%s/exports", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -253,7 +253,7 @@ func (c *ExportListPagingIterator) Value(ctx context.Context) (*ExportListResult
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/exports"))
+	uri, err := url.Parse(fmt.Sprintf("%s/exports", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

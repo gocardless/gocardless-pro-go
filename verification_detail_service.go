@@ -87,7 +87,7 @@ type VerificationDetailCreateParams struct {
 // Creates a new verification detail
 func (s *VerificationDetailServiceImpl) Create(ctx context.Context, p VerificationDetailCreateParams, opts ...RequestOption) (*VerificationDetail, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/verification_details"))
+	uri, err := url.Parse(fmt.Sprintf("%s/verification_details", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +204,7 @@ type VerificationDetailListResult struct {
 // Returns a list of verification details belonging to a creditor.
 func (s *VerificationDetailServiceImpl) List(ctx context.Context, p VerificationDetailListParams, opts ...RequestOption) (*VerificationDetailListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/verification_details"))
+	uri, err := url.Parse(fmt.Sprintf("%s/verification_details", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -311,7 +311,7 @@ func (c *VerificationDetailListPagingIterator) Value(ctx context.Context) (*Veri
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/verification_details"))
+	uri, err := url.Parse(fmt.Sprintf("%s/verification_details", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

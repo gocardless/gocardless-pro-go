@@ -48,7 +48,7 @@ type BankAccountHolderVerificationCreateParams struct {
 // on customer bank accounts before sending outbound payments.
 func (s *BankAccountHolderVerificationServiceImpl) Create(ctx context.Context, p BankAccountHolderVerificationCreateParams, opts ...RequestOption) (*BankAccountHolderVerification, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/bank_account_holder_verifications"))
+	uri, err := url.Parse(fmt.Sprintf("%s/bank_account_holder_verifications", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -147,7 +147,7 @@ func (s *BankAccountHolderVerificationServiceImpl) Get(ctx context.Context, iden
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/bank_account_holder_verifications/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/bank_account_holder_verifications/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

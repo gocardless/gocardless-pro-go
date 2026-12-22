@@ -66,7 +66,7 @@ type BalanceListResult struct {
 // requests per minute.
 func (s *BalanceServiceImpl) List(ctx context.Context, p BalanceListParams, opts ...RequestOption) (*BalanceListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/balances"))
+	uri, err := url.Parse(fmt.Sprintf("%s/balances", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -173,7 +173,7 @@ func (c *BalanceListPagingIterator) Value(ctx context.Context) (*BalanceListResu
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/balances"))
+	uri, err := url.Parse(fmt.Sprintf("%s/balances", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

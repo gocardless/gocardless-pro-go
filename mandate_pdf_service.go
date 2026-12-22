@@ -116,7 +116,7 @@ type MandatePdfCreateParams struct {
 // Swedish (`sv`) |
 func (s *MandatePdfServiceImpl) Create(ctx context.Context, p MandatePdfCreateParams, opts ...RequestOption) (*MandatePdf, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandate_pdfs"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_pdfs", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

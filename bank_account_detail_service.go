@@ -47,7 +47,7 @@ func (s *BankAccountDetailServiceImpl) Get(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/bank_account_details/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/bank_account_details/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

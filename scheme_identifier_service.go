@@ -105,7 +105,7 @@ type SchemeIdentifierCreateParams struct {
 // the creditor, otherwise, there is an increased risk of chargeback.
 func (s *SchemeIdentifierServiceImpl) Create(ctx context.Context, p SchemeIdentifierCreateParams, opts ...RequestOption) (*SchemeIdentifier, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/scheme_identifiers"))
+	uri, err := url.Parse(fmt.Sprintf("%s/scheme_identifiers", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -224,7 +224,7 @@ type SchemeIdentifierListResult struct {
 // list of your scheme identifiers.
 func (s *SchemeIdentifierServiceImpl) List(ctx context.Context, p SchemeIdentifierListParams, opts ...RequestOption) (*SchemeIdentifierListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/scheme_identifiers"))
+	uri, err := url.Parse(fmt.Sprintf("%s/scheme_identifiers", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -331,7 +331,7 @@ func (c *SchemeIdentifierListPagingIterator) Value(ctx context.Context) (*Scheme
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/scheme_identifiers"))
+	uri, err := url.Parse(fmt.Sprintf("%s/scheme_identifiers", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -436,7 +436,7 @@ func (s *SchemeIdentifierServiceImpl) Get(ctx context.Context, identity string, 
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/scheme_identifiers/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/scheme_identifiers/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

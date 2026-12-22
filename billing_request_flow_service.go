@@ -118,7 +118,7 @@ type BillingRequestFlowCreateParams struct {
 // Creates a new billing request flow.
 func (s *BillingRequestFlowServiceImpl) Create(ctx context.Context, p BillingRequestFlowCreateParams, opts ...RequestOption) (*BillingRequestFlow, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_request_flows"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_flows", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -223,7 +223,7 @@ func (s *BillingRequestFlowServiceImpl) Initialise(ctx context.Context, identity
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_request_flows/%v/actions/initialise",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_flows/%v/actions/initialise", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

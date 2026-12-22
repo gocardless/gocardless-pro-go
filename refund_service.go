@@ -81,7 +81,7 @@ type RefundCreateParams struct {
 // refund.
 func (s *RefundServiceImpl) Create(ctx context.Context, p RefundCreateParams, opts ...RequestOption) (*Refund, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/refunds"))
+	uri, err := url.Parse(fmt.Sprintf("%s/refunds", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -210,7 +210,7 @@ type RefundListResult struct {
 // list of your refunds.
 func (s *RefundServiceImpl) List(ctx context.Context, p RefundListParams, opts ...RequestOption) (*RefundListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/refunds"))
+	uri, err := url.Parse(fmt.Sprintf("%s/refunds", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -317,7 +317,7 @@ func (c *RefundListPagingIterator) Value(ctx context.Context) (*RefundListResult
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/refunds"))
+	uri, err := url.Parse(fmt.Sprintf("%s/refunds", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -422,7 +422,7 @@ func (s *RefundServiceImpl) Get(ctx context.Context, identity string, opts ...Re
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/refunds/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/refunds/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -513,7 +513,7 @@ func (s *RefundServiceImpl) Update(ctx context.Context, identity string, p Refun
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/refunds/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/refunds/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

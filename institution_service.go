@@ -68,7 +68,7 @@ type InstitutionListResult struct {
 // Returns a list of supported institutions.
 func (s *InstitutionServiceImpl) List(ctx context.Context, p InstitutionListParams, opts ...RequestOption) (*InstitutionListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/institutions"))
+	uri, err := url.Parse(fmt.Sprintf("%s/institutions", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -185,7 +185,7 @@ func (s *InstitutionServiceImpl) ListForBillingRequest(ctx context.Context, iden
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_requests/%v/institutions",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_requests/%v/institutions", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

@@ -112,7 +112,7 @@ type RedirectFlowCreateParams struct {
 // be used for your payment flows.
 func (s *RedirectFlowServiceImpl) Create(ctx context.Context, p RedirectFlowCreateParams, opts ...RequestOption) (*RedirectFlow, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/redirect_flows"))
+	uri, err := url.Parse(fmt.Sprintf("%s/redirect_flows", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -216,7 +216,7 @@ func (s *RedirectFlowServiceImpl) Get(ctx context.Context, identity string, opts
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/redirect_flows/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/redirect_flows/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -324,7 +324,7 @@ func (s *RedirectFlowServiceImpl) Complete(ctx context.Context, identity string,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/redirect_flows/%v/actions/complete",
+	uri, err := url.Parse(fmt.Sprintf("%s/redirect_flows/%v/actions/complete", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

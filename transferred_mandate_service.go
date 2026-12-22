@@ -46,7 +46,7 @@ func (s *TransferredMandateServiceImpl) TransferredMandates(ctx context.Context,
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/transferred_mandates/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/transferred_mandates/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

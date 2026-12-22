@@ -93,7 +93,7 @@ type BillingRequestTemplateListResult struct {
 // list of your Billing Request Templates.
 func (s *BillingRequestTemplateServiceImpl) List(ctx context.Context, p BillingRequestTemplateListParams, opts ...RequestOption) (*BillingRequestTemplateListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_request_templates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_templates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -200,7 +200,7 @@ func (c *BillingRequestTemplateListPagingIterator) Value(ctx context.Context) (*
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_request_templates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_templates", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -305,7 +305,7 @@ func (s *BillingRequestTemplateServiceImpl) Get(ctx context.Context, identity st
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_request_templates/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_templates/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -423,7 +423,7 @@ type BillingRequestTemplateCreateParams struct {
 // Create
 func (s *BillingRequestTemplateServiceImpl) Create(ctx context.Context, p BillingRequestTemplateCreateParams, opts ...RequestOption) (*BillingRequestTemplate, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/billing_request_templates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_templates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -556,7 +556,7 @@ func (s *BillingRequestTemplateServiceImpl) Update(ctx context.Context, identity
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/billing_request_templates/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/billing_request_templates/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

@@ -44,7 +44,7 @@ type PayerThemeCreateForCreditorParams struct {
 // creditor.
 func (s *PayerThemeServiceImpl) CreateForCreditor(ctx context.Context, p PayerThemeCreateForCreditorParams, opts ...RequestOption) (*PayerTheme, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/branding/payer_themes"))
+	uri, err := url.Parse(fmt.Sprintf("%s/branding/payer_themes", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

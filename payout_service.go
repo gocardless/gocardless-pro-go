@@ -98,7 +98,7 @@ type PayoutListResult struct {
 // list of your payouts.
 func (s *PayoutServiceImpl) List(ctx context.Context, p PayoutListParams, opts ...RequestOption) (*PayoutListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payouts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payouts", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -205,7 +205,7 @@ func (c *PayoutListPagingIterator) Value(ctx context.Context) (*PayoutListResult
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payouts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payouts", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -312,7 +312,7 @@ func (s *PayoutServiceImpl) Get(ctx context.Context, identity string, opts ...Re
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payouts/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payouts/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -403,7 +403,7 @@ func (s *PayoutServiceImpl) Update(ctx context.Context, identity string, p Payou
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payouts/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payouts/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

@@ -108,7 +108,7 @@ type MandateImportEntryCreateParams struct {
 // `record_limit_exceeded` error.
 func (s *MandateImportEntryServiceImpl) Create(ctx context.Context, p MandateImportEntryCreateParams, opts ...RequestOption) (*MandateImportEntry, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandate_import_entries"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_import_entries", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -233,7 +233,7 @@ type MandateImportEntryListResult struct {
 // mandate import).
 func (s *MandateImportEntryServiceImpl) List(ctx context.Context, p MandateImportEntryListParams, opts ...RequestOption) (*MandateImportEntryListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandate_import_entries"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_import_entries", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -340,7 +340,7 @@ func (c *MandateImportEntryListPagingIterator) Value(ctx context.Context) (*Mand
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandate_import_entries"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandate_import_entries", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err

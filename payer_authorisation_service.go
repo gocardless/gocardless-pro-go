@@ -134,7 +134,7 @@ func (s *PayerAuthorisationServiceImpl) Get(ctx context.Context, identity string
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payer_authorisations/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payer_authorisations/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -272,7 +272,7 @@ type PayerAuthorisationCreateParams struct {
 // be used for any new integrations.
 func (s *PayerAuthorisationServiceImpl) Create(ctx context.Context, p PayerAuthorisationCreateParams, opts ...RequestOption) (*PayerAuthorisation, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payer_authorisations"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payer_authorisations", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -430,7 +430,7 @@ func (s *PayerAuthorisationServiceImpl) Update(ctx context.Context, identity str
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payer_authorisations/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payer_authorisations/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -538,7 +538,7 @@ func (s *PayerAuthorisationServiceImpl) Submit(ctx context.Context, identity str
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payer_authorisations/%v/actions/submit",
+	uri, err := url.Parse(fmt.Sprintf("%s/payer_authorisations/%v/actions/submit", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -643,7 +643,7 @@ func (s *PayerAuthorisationServiceImpl) Confirm(ctx context.Context, identity st
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payer_authorisations/%v/actions/confirm",
+	uri, err := url.Parse(fmt.Sprintf("%s/payer_authorisations/%v/actions/confirm", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

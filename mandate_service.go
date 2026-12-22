@@ -89,7 +89,7 @@ type MandateCreateParams struct {
 // Creates a new mandate object.
 func (s *MandateServiceImpl) Create(ctx context.Context, p MandateCreateParams, opts ...RequestOption) (*Mandate, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -223,7 +223,7 @@ type MandateListResult struct {
 // list of your mandates.
 func (s *MandateServiceImpl) List(ctx context.Context, p MandateListParams, opts ...RequestOption) (*MandateListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -330,7 +330,7 @@ func (c *MandateListPagingIterator) Value(ctx context.Context) (*MandateListResu
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/mandates"))
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -435,7 +435,7 @@ func (s *MandateServiceImpl) Get(ctx context.Context, identity string, opts ...R
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandates/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -526,7 +526,7 @@ func (s *MandateServiceImpl) Update(ctx context.Context, identity string, p Mand
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandates/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -636,7 +636,7 @@ func (s *MandateServiceImpl) Cancel(ctx context.Context, identity string, p Mand
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandates/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -751,7 +751,7 @@ func (s *MandateServiceImpl) Reinstate(ctx context.Context, identity string, p M
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/mandates/%v/actions/reinstate",
+	uri, err := url.Parse(fmt.Sprintf("%s/mandates/%v/actions/reinstate", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

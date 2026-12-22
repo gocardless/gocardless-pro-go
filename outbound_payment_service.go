@@ -86,7 +86,7 @@ type OutboundPaymentCreateParams struct {
 // Create
 func (s *OutboundPaymentServiceImpl) Create(ctx context.Context, p OutboundPaymentCreateParams, opts ...RequestOption) (*OutboundPayment, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payments"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -196,7 +196,7 @@ type OutboundPaymentWithdrawParams struct {
 // recipient.
 func (s *OutboundPaymentServiceImpl) Withdraw(ctx context.Context, p OutboundPaymentWithdrawParams, opts ...RequestOption) (*OutboundPayment, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payments/withdrawal"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments/withdrawal", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -303,7 +303,7 @@ func (s *OutboundPaymentServiceImpl) Cancel(ctx context.Context, identity string
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/outbound_payments/%v/actions/cancel",
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments/%v/actions/cancel", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -408,7 +408,7 @@ func (s *OutboundPaymentServiceImpl) Approve(ctx context.Context, identity strin
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/outbound_payments/%v/actions/approve",
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments/%v/actions/approve", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -508,7 +508,7 @@ func (s *OutboundPaymentServiceImpl) Get(ctx context.Context, identity string, o
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/outbound_payments/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -616,7 +616,7 @@ type OutboundPaymentListResult struct {
 // list of outbound payments.
 func (s *OutboundPaymentServiceImpl) List(ctx context.Context, p OutboundPaymentListParams, opts ...RequestOption) (*OutboundPaymentListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payments"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -723,7 +723,7 @@ func (c *OutboundPaymentListPagingIterator) Value(ctx context.Context) (*Outboun
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payments"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -833,7 +833,7 @@ func (s *OutboundPaymentServiceImpl) Update(ctx context.Context, identity string
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/outbound_payments/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -937,7 +937,7 @@ type OutboundPaymentStatsResult struct {
 func (s *OutboundPaymentServiceImpl) Stats(ctx context.Context, p OutboundPaymentStatsParams, opts ...RequestOption) (
 	*OutboundPaymentStatsResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/outbound_payments/stats"))
+	uri, err := url.Parse(fmt.Sprintf("%s/outbound_payments/stats", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}

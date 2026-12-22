@@ -97,7 +97,7 @@ type CreditorCreateParams struct {
 // Creates a new creditor.
 func (s *CreditorServiceImpl) Create(ctx context.Context, p CreditorCreateParams, opts ...RequestOption) (*Creditor, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/creditors"))
+	uri, err := url.Parse(fmt.Sprintf("%s/creditors", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -223,7 +223,7 @@ type CreditorListResult struct {
 // list of your creditors.
 func (s *CreditorServiceImpl) List(ctx context.Context, p CreditorListParams, opts ...RequestOption) (*CreditorListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/creditors"))
+	uri, err := url.Parse(fmt.Sprintf("%s/creditors", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -330,7 +330,7 @@ func (c *CreditorListPagingIterator) Value(ctx context.Context) (*CreditorListRe
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/creditors"))
+	uri, err := url.Parse(fmt.Sprintf("%s/creditors", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
@@ -439,7 +439,7 @@ func (s *CreditorServiceImpl) Get(ctx context.Context, identity string, p Credit
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/creditors/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/creditors/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -551,7 +551,7 @@ func (s *CreditorServiceImpl) Update(ctx context.Context, identity string, p Cre
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/creditors/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/creditors/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err

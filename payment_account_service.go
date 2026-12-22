@@ -48,7 +48,7 @@ func (s *PaymentAccountServiceImpl) Get(ctx context.Context, identity string, op
 		return nil, err
 	}
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint()+"/payment_accounts/%v",
+	uri, err := url.Parse(fmt.Sprintf("%s/payment_accounts/%v", s.config.Endpoint(),
 		identity))
 	if err != nil {
 		return nil, err
@@ -153,7 +153,7 @@ type PaymentAccountListResult struct {
 // list of your payment accounts.
 func (s *PaymentAccountServiceImpl) List(ctx context.Context, p PaymentAccountListParams, opts ...RequestOption) (*PaymentAccountListResult, error) {
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payment_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payment_accounts", s.config.Endpoint()))
 	if err != nil {
 		return nil, err
 	}
@@ -260,7 +260,7 @@ func (c *PaymentAccountListPagingIterator) Value(ctx context.Context) (*PaymentA
 	p := c.params
 	p.After = c.cursor
 
-	uri, err := url.Parse(fmt.Sprintf(s.config.Endpoint() + "/payment_accounts"))
+	uri, err := url.Parse(fmt.Sprintf("%s/payment_accounts", s.config.Endpoint()))
 
 	if err != nil {
 		return nil, err
